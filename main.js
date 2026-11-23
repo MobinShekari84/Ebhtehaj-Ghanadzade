@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "THE INCIDENT THAT NEVER NEVER HAPPENED",
       year: "2008–2010",
       description: "Staged cinematic suites depicting frozen moments of domestic suspense and phantom crises.",
+      editionInfo: "250 $ — 3/7 Available",
       photos: [
         { src: "Albums/The-Incident-That-Never-Happened/Incident_01.jpg", caption: "Frame I", size: "30 × 45 cm" },
         { src: "Albums/The-Incident-That-Never-Happened/Incident_02.jpg", caption: "Frame II", size: "30 × 45 cm" },
@@ -32,6 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "WHAT IF YOU PAUSE",
       year: "2011–2012",
       description: "Duo series with Amin Meysami exploring migration without return; medium format analog prints (120×120cm).",
+      editionInfo: "750 $ — 3/7 Available",
       photos: [
         { src: "Albums/What-If-You-Pause/Pause_01.jpg", caption: "Pause I", size: "120 × 120 cm" },
         { src: "Albums/What-If-You-Pause/Pause_02.jpg", caption: "Pause II", size: "120 × 120 cm" },
@@ -48,6 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "EXPECTANCY",
       year: "2021",
       description: "Fragile human isolations and quiet anticipation captured during the pandemic period.",
+      editionInfo: "350 $ — 2/7 Available",
       photos: [
         { src: "Albums/Expectancy/Expectancy_01.jpg", caption: "Expectancy I", size: "70 × 70 cm" },
         { src: "Albums/Expectancy/Expectancy_02.jpg", caption: "Expectancy II", size: "70 × 70 cm" },
@@ -59,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "QUARTER PAST TWELVE",
       year: "2022",
       description: "A continuous staged panoramic sequence composed of 9 consecutive frames, concluding with the complete panoramic tableau.",
+      editionInfo: "950 $ — 2/7 Available",
       photos: [
         { src: "Albums/Quarter-Past-Twelve/Quarter_01.jpg", caption: "12:15 — Frame 1 (Panoramic Sequence)", size: "60 × 54 cm" },
         { src: "Albums/Quarter-Past-Twelve/Quarter_09.jpg", caption: "12:15 — Frame 2 (Panoramic Sequence)", size: "60 × 54 cm" },
@@ -76,6 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "WE WON'T REACH TEHRAN",
       year: "2022–2023",
       description: "An elegiac meditation on departure, utopian phantoms, and collective longing.",
+      editionInfo: "450 $ — 3/7 Available",
       photos: [
         { src: "Albums/We-Wont-Reach-Tehran/Tehran_01.jpg", caption: "Tehran I", size: "76 × 76 cm" },
         { src: "Albums/We-Wont-Reach-Tehran/Tehran_02.jpg", caption: "Tehran II", size: "76 × 76 cm" },
@@ -101,6 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "THE LAST COLONELS SONATA",
       year: "2026",
       description: "A staged cinematic narrative depicting the last colonel; presenting the master composition followed by 4 detailed perspectives.",
+      editionInfo: "850 $ — 1/7 Available",
       photos: [
         { src: "Albums/The-Last-Colonels-Sonata/Sonata_01_Main.jpg", caption: "Master Composition", size: "140 × 140 cm (Four 70 × 70 cm frames)" },
         { src: "Albums/The-Last-Colonels-Sonata/Sonata_02_Detail.jpg", caption: "Detail I", size: "70 × 70 cm" },
@@ -170,6 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const collectionTitleEl = document.getElementById("active-collection-title");
   const photoCaptionEl = document.getElementById("active-photo-caption");
   const photoSizeEl = document.getElementById("active-photo-size");
+  const photoEditionEl = document.getElementById("active-photo-edition");
   const prevBtn = document.getElementById("btn-prev-photo");
   const nextBtn = document.getElementById("btn-next-photo");
   const submenuLinks = document.querySelectorAll(".submenu-link");
@@ -220,6 +227,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         if (photoSizeEl) {
           photoSizeEl.textContent = photoItem.size || "";
+        }
+        if (photoEditionEl) {
+          photoEditionEl.textContent = collection.editionInfo || "";
         }
       }, 150);
     }

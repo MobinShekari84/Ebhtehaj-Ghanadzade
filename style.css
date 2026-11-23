@@ -401,11 +401,11 @@ body {
   transition: opacity 0.25s ease;
 }
 
-/* Metadata Block: Located below the photo with counter and physical size */
+/* Metadata Block: Located below the photo with counter, physical size, and edition price */
 .collection-meta-info {
   margin-top: 22px;
   text-align: center;
-  min-height: 90px;
+  min-height: 115px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -443,6 +443,14 @@ body {
   letter-spacing: 0.05em;
   color: var(--text-subtle);
   font-weight: 400;
+}
+
+.current-photo-edition {
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  font-weight: 500;
+  margin-top: 5px;
 }
 
 /* ==========================================================================
@@ -887,7 +895,7 @@ body {
   
   .collection-meta-info {
     margin-top: 16px;
-    min-height: 80px;
+    min-height: 100px;
   }
   
   .current-collection-title {
@@ -900,5 +908,9 @@ body {
   
   .current-photo-size {
     font-size: 0.80rem;
+  }
+
+  .current-photo-edition {
+    font-size: 0.82rem;
   }
 }

@@ -13,7 +13,7 @@ function respond(int $status, string $message): never
         header('Content-Type: text/html; charset=utf-8');
         echo '<!doctype html><html lang="en"><meta charset="utf-8"><title>Print Order</title><p>',
             htmlspecialchars($message, ENT_QUOTES, 'UTF-8'),
-            '</p><p><a href="print-order.html">Back to Print Order</a></p></html>';
+            '</p><p><a href="/print-order">Back to Print Order</a></p></html>';
     }
     exit;
 }

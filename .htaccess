@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Redirect only external requests for the old filenames.
+RewriteCond %{THE_REQUEST} \s/+index(?:\.html)?/?(?:[?\s])
+RewriteRule ^index(?:\.html)?/?$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+(?:biography|exhibitions|collections|print-order|contact)\.html(?:[?\s])
+RewriteRule ^(biography|exhibitions|collections|print-order|contact)\.html$ /$1 [R=301,L]
+
+RewriteRule ^(biography|exhibitions|collections|print-order|contact)/$ /$1 [R=301,L]
+RewriteRule ^(biography|exhibitions|collections|print-order|contact)$ $1.html [L]

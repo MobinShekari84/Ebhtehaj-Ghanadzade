@@ -131,41 +131,65 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
   // 2. PAGE 1: HOME KEN BURNS ENGINE (6-Second Slow Zoom)
   // =========================================================================
-  const homeImgEl = document.getElementById("home-kenburns-photo");
+  const homeSlides = document.querySelectorAll(".home-slide");
   const homeCaptionEl = document.getElementById("home-photo-caption");
 
-  if (homeImgEl && allExhibitionPhotos.length > 0) {
-    let homeCurrentIdx = Math.floor(Math.random() * allExhibitionPhotos.length);
+  if (homeSlides.length === 2 && homeCaptionEl && allExhibitionPhotos.length > 0) {
+    const fadeDuration = 650;
+    const photoDuration = 6000;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let activeSlide;
+    let currentIndex = -1;
+    let nextChangeAt = 0;
 
-    function runKenBurnsSlide() {
-      homeImgEl.style.opacity = "0";
-      homeImgEl.classList.remove("animating");
+    async function showNextHomePhoto() {
+      let nextIndex;
+      do {
+        nextIndex = Math.floor(Math.random() * allExhibitionPhotos.length);
+      } while (nextIndex === currentIndex && allExhibitionPhotos.length > 1);
 
-      setTimeout(() => {
-        let nextIdx;
-        do {
-          nextIdx = Math.floor(Math.random() * allExhibitionPhotos.length);
-        } while (nextIdx === homeCurrentIdx && allExhibitionPhotos.length > 1);
+      const photo = allExhibitionPhotos[nextIndex];
+      const slide = activeSlide === homeSlides[0] ? homeSlides[1] : homeSlides[0];
+      const img = slide.querySelector("img");
+      img.src = photo.src;
+      try {
+        await img.decode();
+      } catch {
+        setTimeout(showNextHomePhoto, 1000);
+        return;
+      }
 
-        homeCurrentIdx = nextIdx;
-        const currentItem = allExhibitionPhotos[homeCurrentIdx];
+      const remaining = nextChangeAt - performance.now();
+      if (remaining > 0) {
+        await new Promise(resolve => setTimeout(resolve, remaining));
+      }
 
-        homeImgEl.src = currentItem.src;
-        homeImgEl.onload = () => {
-          homeImgEl.style.opacity = "1";
-          homeImgEl.classList.add("animating");
-          if (homeCaptionEl) {
-            homeCaptionEl.textContent = `${currentItem.collectionTitle} — ${currentItem.caption}`;
-          }
-        };
-      }, 500);
+      slide.hidden = false;
+      if (activeSlide) {
+        if (!reducedMotion.matches) {
+          // Keep the current photo fully visible under the incoming photo.
+          slide.classList.add("is-incoming");
+          const fade = slide.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: fadeDuration,
+            easing: "ease-in-out",
+            fill: "backwards",
+          });
+          await fade.finished;
+        }
+        activeSlide.hidden = true;
+        activeSlide.querySelector("img").classList.remove("animating");
+      }
+
+      slide.classList.remove("is-incoming");
+      img.classList.add("animating");
+      homeCaptionEl.textContent = `${photo.collectionTitle} — ${photo.caption}`;
+      activeSlide = slide;
+      currentIndex = nextIndex;
+      nextChangeAt = performance.now() + photoDuration;
+      showNextHomePhoto();
     }
 
-    // Initial load
-    runKenBurnsSlide();
-
-    // Loop every 6.5 seconds (6s slow zoom + 0.5s fade cross transition)
-    setInterval(runKenBurnsSlide, 6500);
+    showNextHomePhoto();
   }
 
   // =========================================================================

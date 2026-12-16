@@ -198,6 +198,16 @@ body {
   stroke-linejoin: round;
 }
 
+.threads-logo {
+  opacity: 0.4;
+  transition: opacity var(--transition-speed) ease;
+}
+
+.social-link:hover .threads-logo,
+.social-link:focus-visible .threads-logo {
+  opacity: 1;
+}
+
 /* Main Content Area */
 .content-area {
   min-height: 520px;
@@ -227,18 +237,24 @@ body {
   box-shadow: none;
 }
 
+.home-slide {
+  position: absolute;
+  inset: 0;
+}
+
+.home-slide.is-incoming {
+  z-index: 1;
+}
+
 .home-kenburns-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  opacity: 0;
-  transform: scale(1.0);
-  transition: opacity 0.8s ease-in-out;
 }
 
 .home-kenburns-img.animating {
-  animation: kenBurnsZoom 6s ease-in-out infinite alternate;
+  animation: kenBurnsZoom 6s ease-in-out forwards;
 }
 
 .home-caption {
@@ -255,6 +271,12 @@ body {
   }
   100% {
     transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-kenburns-img.animating {
+    animation: none;
   }
 }
 

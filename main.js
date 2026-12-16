@@ -333,72 +333,42 @@ document.addEventListener("DOMContentLoaded", () => {
     renderCollectionPhoto();
   }
 
-  // =========================================================================
-  // 4. PAGE 5: CONTACT FORM CONTROLLER
-  // =========================================================================
-  const contactForm = document.getElementById("contact-form");
-  const formFeedback = document.getElementById("contact-feedback");
+  function bindMailForm(formId, feedbackId, pendingLabel) {
+    const form = document.getElementById(formId);
+    if (!form) return;
+    const feedback = document.getElementById(feedbackId);
+    const button = form.querySelector('button[type="submit"]');
+    const originalLabel = button.textContent;
 
-  if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const sendBtn = contactForm.querySelector(".btn-send");
-      const originalText = sendBtn.textContent;
-
-      sendBtn.disabled = true;
-      sendBtn.textContent = "SENDING...";
-      formFeedback.textContent = "";
-
-      setTimeout(() => {
-        sendBtn.disabled = false;
-        sendBtn.textContent = originalText;
-        formFeedback.textContent = "Thank you. Your message has been dispatched to Mr. Ghanadzadeh.";
-        contactForm.reset();
-
-        setTimeout(() => {
-          formFeedback.textContent = "";
-        }, 6000);
-      }, 700);
-    });
-  }
-
-  // =========================================================================
-  // 5. PAGE: PRINT ORDER FORM CONTROLLER
-  // =========================================================================
-  const orderForm = document.getElementById("print-order-form");
-  const orderFeedback = document.getElementById("order-feedback");
-
-  if (orderForm) {
-    orderForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const submitBtn = orderForm.querySelector(".btn-order-submit");
-      if (submitBtn.disabled) return;
-      const originalText = submitBtn.textContent;
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "SUBMITTING...";
-      orderFeedback.textContent = "";
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = pendingLabel;
+      feedback.textContent = "";
 
       try {
-        const response = await fetch(orderForm.action, {
+        const response = await fetch(form.action, {
           method: "POST",
           headers: { Accept: "application/json" },
-          body: new FormData(orderForm),
+          body: new FormData(form),
         });
         const result = await response.json();
         if (!response.ok || result.ok !== true) {
-          orderFeedback.textContent = result.message || "Your order could not be sent. Please try again.";
+          feedback.textContent = result.message || "Your request could not be sent. Please try again.";
           return;
         }
-        orderFeedback.textContent = result.message;
-        orderForm.reset();
+        feedback.textContent = result.message;
+        form.reset();
       } catch {
-        orderFeedback.textContent = "We could not confirm your request. Please contact info@ebtehajphotography.com.";
+        feedback.textContent = "We could not confirm your request. Please contact info@ebtehajphotography.com.";
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
+        button.disabled = false;
+        button.textContent = originalLabel;
       }
     });
   }
 
+  bindMailForm("contact-form", "contact-feedback", "SENDING...");
+  bindMailForm("print-order-form", "order-feedback", "SUBMITTING...");
 });

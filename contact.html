@@ -54,13 +54,15 @@
             <a href="mailto:info@ebtehajphotography.com" class="direct-email">info@ebtehajphotography.com</a>
           </div>
 
-          <form id="contact-form" class="contact-form" action="#" method="POST">
-            <label for="contact-message-input" class="form-label">massges:</label>
+          <form id="contact-form" class="contact-form" action="submit-print-order.php?form=contact" method="POST">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
+            <label for="contact-message-input" class="form-label">Message</label>
             
             <textarea 
               id="contact-message-input" 
               name="message" 
               class="messages-textarea-box" 
+              maxlength="3000"
               placeholder="Write your message here..."
               required
             ></textarea>
@@ -70,6 +72,7 @@
                 type="email" 
                 name="email" 
                 class="contact-input" 
+                maxlength="254"
                 placeholder="your.email@domain.com" 
                 required 
               />
@@ -85,6 +88,6 @@
     </div>
   </div>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=1.6"></script>
 </body>
 </html>

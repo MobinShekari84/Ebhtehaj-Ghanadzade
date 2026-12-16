@@ -1,6 +1,6 @@
 # متون و کپی رسمی صفحات (Website Content & Copy)
 
-این سند مرجع کامل متنی برای تمام ۵ صفحۀ وب‌سایت است تا پیاده‌سازی بدون هیچ ابهامی در کپی متون انجام گیرد.
+این سند مرجع کامل متنی برای تمام ۶ صفحۀ وب‌سایت است تا پیاده‌سازی بدون هیچ ابهامی در کپی متون انجام گیرد.
 
 ---
 
@@ -12,17 +12,18 @@
   - `BIOGRAPHY`
   - `EXHIBITIONS`
   - `COLLECTIONS`
+  - `PRINT ORDER`
   - `CONTACT`
-  - اینستاگرام: `@ebtehaj.ghanadzadeh`
+  - Instagram و Threads: `@ebtehaj.ghanadzadeh`
 * **Center Box**:
   - باکس نمایش عکس رندوم از گالری نمایشگاه‌ها
-  - افکت: زوم ملایم ۶ ثانیه‌ای
+  - زوم ملایم ۶ ثانیه‌ای و محوشدن عکس بعدی روی عکس فعلی
 
 ---
 
 ## ۲. صفحه بیوگرافی (Page 2: Biography)
 * **عنوان بالا**:
-  `Artist / Filmmaker / Narrative Photographer`
+  `Artist / Staged photographer / Art director`
 
 * **پاراگراف‌های متن**:
   1. I am Ebtehaj Ghanadzadeh, a filmmaker and visual artist known for my One-Second Films — a body of work that has gradually come to be recognized as part of what is now called "staged photography" or "narrative photography."
@@ -61,15 +62,27 @@
 3. `EXPECTANCY`
 4. `QUARTER PAST TWELVE`
 5. `WE WON'T REACH TEHRAN`
+6. `THE LAST COLONELS SONATA`
 
 تعاملات:
-- باکس نمایش تصاویر با تناسب ۱:۱
+- نمایش عکس با نسبت اصلی و کپشن، ابعاد، قیمت و اطلاعات نسخه زیر آن
 - فلش‌های چپ و راست برای ورق زدن عکس‌های هر نمایشگاه
 - امکان ورق زدن با دکمه‌های کیبورد یا سوایپ لمسی
 
 ---
 
-## ۵. صفحه تماس (Page 5: Contact)
-- آدرس ایمیل: `info@ebtehajphotography.com`
-- فیلد پیام: `messages:` با فضای ورودی پیام بدون حاشیه سنگین
-- آیکون شبکه‌های اجتماعی: اینستاگرام به آدرس `https://instagram.com/ebtehaj.ghanadzadeh`
+## ۵. صفحه سفارش چاپ (Print Order)
+
+| ورودی | برچسب |
+| --- | --- |
+| نام عکس | `Which Photograph Would You Wish To Print` |
+| مجموعه | `From Which Collection` |
+| شمارهٔ تماس | `Please Leave Your Phone No.` |
+
+متن راهنمای شماره `...` و متن دکمه `SUBMIT ORDER` است. مقصد ایمیل `info@ebtehajphotography.com` است.
+
+## ۶. صفحه تماس (Contact)
+
+- لینک مستقیم ایمیل `info@ebtehajphotography.com`
+- فیلد پیام و ایمیل فرستنده با دکمهٔ `SEND` برای فرم نمایشی تماس
+- لینک‌های Instagram و Threads در ناوبری مشترک

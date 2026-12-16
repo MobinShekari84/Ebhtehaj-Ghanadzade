@@ -5,6 +5,8 @@ description: Technical implementation skill for Page 3 (Exhibitions). Formats th
 
 # Skill: Page 3 - Chronological Exhibition Archive Architecture
 
+مسیر عمومی صفحه `/exhibitions` و فایل اصلی `exhibitions.html` است.
+
 ## ۱. هدف و فلسفه طراحی
 صفحهٔ نمایشگاه‌ها (Exhibitions) سوابق حرفه‌ای هنرمند از سال ۲۰۰۹ تا ۲۰۲۵ را به شیوه‌ای تمیز، خطی و عاری از خطوط سنگین جدول نمایش می‌دهد. این صفحه بازتاب‌دهندهٔ حضور بین‌المللی در میلان، آرت بازل میامی، آرت دبی، رم و نمایشگاه‌های پروژه‌های آران و سایر گالری‌های سرشناس تهران است.
 

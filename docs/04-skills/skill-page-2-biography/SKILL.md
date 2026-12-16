@@ -5,6 +5,8 @@ description: Technical implementation skill for Page 2 (Biography). Implements a
 
 # Skill: Page 2 - Editorial Biography & Statement Architecture
 
+مسیر عمومی صفحه `/biography` و فایل اصلی `biography.html` است.
+
 ## ۱. هدف و استانداردهای طراحی
 صفحه بیوگرافی (Biography) بیانگر هویت فلسفی و هنری ابتهاج قنادزاده است. بر اساس مستندات و تصویر ۱:
 * این صفحه به صورت یک مونوگراف مکتوب با چیدمان ادیتوریال ستونی پیاده می‌شود.
@@ -18,7 +20,7 @@ description: Technical implementation skill for Page 2 (Biography). Implements a
 ```html
 <article class="biography-article">
   <header class="bio-header">
-    <h2 class="bio-roles">Artist / Filmmaker / Narrative Photographer</h2>
+    <h2 class="bio-roles">Artist / Staged photographer / Art director</h2>
   </header>
 
   <div class="bio-body">

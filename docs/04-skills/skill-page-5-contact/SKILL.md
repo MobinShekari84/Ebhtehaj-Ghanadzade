@@ -1,15 +1,17 @@
 ---
 name: skill-page-5-contact
-description: Technical implementation skill for Page 5 (Contact). Implements a refined, minimal inquiry interface with direct mail, an integrated message box, and social channel links.
+description: Contact page guidance for the direct email link, the current demonstration form, and social links.
 ---
 
-# Skill: Page 5 - Minimalist Contact & Inquiry Architecture
+# Skill: Contact — Page 6
+
+مسیر عمومی صفحه `/contact` و فایل اصلی `contact.html` است. فرم تماس در `main.js` شبیه‌سازی می‌شود و لینک مستقیم ایمیل مسیر ارتباط واقعی است. فرم ارسال سفارش چاپ در `/print-order` پیاده‌سازی جداگانه‌ای دارد.
 
 ## ۱. هدف و فلسفه طراحی (مطابق تصویر ۵)
 صفحه تماس (Contact) باید سریع‌ترین و بی‌واسطه‌ترین مسیر ارتباطی را میان مجموعه‌داران، مدیران گالری‌ها، کیوریتورها و مخاطبان با آقای ابتهاج قنادزاده فراهم کند:
 1. **آدرس ایمیل مستقیم**: `info@ebtehajphotography.com` به صورت لینک قابل کلیک `mailto:`.
 2. **کادر پیام مستقیم (Messages Box)**: یک فرم تک‌فیلدی یا کادر پیام مینیمال که کاربر بتواند بدون فرم‌های دست‌وپاگیر متن خود را بنویسد و ارسال کند.
-3. **لینک اینستاگرام**: دسترسی به پیج رسمی اینستاگرام هنرمند.
+3. **لینک شبکه‌های اجتماعی**: Instagram و Threads در ناوبری مشترک.
 
 ---
 
@@ -57,7 +59,7 @@ description: Technical implementation skill for Page 5 (Contact). Implements a r
     e.preventDefault();
     statusEl.textContent = 'Sending message...';
     
-    // شبیه‌سازی ارسال یا اتصال به سرویس‌هایی نظیر Formspree / EmailJS / سرور اختصاصی
+    // نمونهٔ نمایشی فرم تماس در مرورگر
     setTimeout(() => {
       statusEl.textContent = 'Message sent successfully.';
       form.reset();

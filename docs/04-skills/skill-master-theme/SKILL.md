@@ -1,6 +1,6 @@
 ---
 name: skill-master-theme
-description: Master architectural and design system skill for the minimalist portfolio of Ebtehaj Ghanadzadeh. Guides the global layout, typography, navigation states, and responsive behavior across all 5 pages.
+description: Master architectural and design system skill for the minimalist portfolio of Ebtehaj Ghanadzadeh. Guides the global layout, typography, navigation states, and responsive behavior across all six pages.
 ---
 
 # Skill: Master Minimalist Portfolio Architecture (قالب کلان سایت مینیمال)
@@ -15,12 +15,14 @@ description: Master architectural and design system skill for the minimalist por
 * **رنگ تایپوگرافی اصلی (Primary Text)**: `#000000`
 * **رنگ ناوبری غیرفعال (Muted Links)**: `#999999` (با تغییر به `#000000` در هاور و وضعیت اکتیو)
 * **تایپ‌فیس‌های استاندارد**: 
-  - `font-family: 'Space Mono', 'JetBrains Mono', 'Courier New', monospace, sans-serif;`
+  - فونت Andale Mono از `assets/fonts/Andale-Mono.ttf` بارگذاری می‌شود. متغیر `--font-mono` در `style.css` زنجیرهٔ فونت‌های جایگزین را تعیین می‌کند.
 * **فاصله‌گذاری حروف (Letter Spacing)**: `0.08em` تا `0.12em` برای تمامی تیترها و لینک‌ها
 
 ---
 
 ## ۳. ساختار HTML پایه (Global Layout Blueprint)
+
+نمونهٔ زیر ساختار کلی را نشان می‌دهد. کلاس‌ها و ابعاد پیاده‌سازی فعلی در `index.html` و `style.css` تعریف شده‌اند.
 
 ```html
 <!DOCTYPE html>
@@ -35,7 +37,7 @@ description: Master architectural and design system skill for the minimalist por
   <div class="site-container">
     <!-- Header -->
     <header class="site-header">
-      <h1 class="artist-name"><a href="index.html">EBTEHAJ GHANADZADEH</a></h1>
+      <h1 class="artist-name"><a href="/">EBTEHAJ GHANADZADEH</a></h1>
       <span class="badge-photography">PHOTOGRAPHY</span>
     </header>
 
@@ -43,13 +45,14 @@ description: Master architectural and design system skill for the minimalist por
       <!-- Left Navigation Column -->
       <nav class="sidebar-nav">
         <ul class="nav-links">
-          <li><a href="biography.html" class="nav-item">BIOGRAPHY</a></li>
-          <li><a href="exhibitions.html" class="nav-item">EXHIBITIONS</a></li>
+          <li><a href="/biography" class="nav-item">BIOGRAPHY</a></li>
+          <li><a href="/exhibitions" class="nav-item">EXHIBITIONS</a></li>
           <li class="nav-collections-parent">
-            <a href="collections.html" class="nav-item">COLLECTIONS</a>
+            <a href="/collections" class="nav-item">COLLECTIONS</a>
             <!-- Submenu rendered conditionally when in collections -->
           </li>
-          <li><a href="contact.html" class="nav-item">CONTACT</a></li>
+          <li><a href="/print-order" class="nav-item">PRINT ORDER</a></li>
+          <li><a href="/contact" class="nav-item">CONTACT</a></li>
         </ul>
         <div class="social-links">
           <a href="https://instagram.com/ebtehaj.ghanadzadeh" target="_blank" rel="noopener" aria-label="Instagram">
@@ -58,6 +61,9 @@ description: Master architectural and design system skill for the minimalist por
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor" stroke-width="1.8"/>
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
             </svg>
+          </a>
+          <a href="https://www.threads.com/@ebtehaj.ghanadzadeh" target="_blank" rel="noopener" aria-label="Threads">
+            <img src="assets/images/threads.svg" alt="">
           </a>
         </div>
       </nav>

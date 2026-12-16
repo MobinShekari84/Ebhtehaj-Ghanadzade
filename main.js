@@ -369,25 +369,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const orderFeedback = document.getElementById("order-feedback");
 
   if (orderForm) {
-    orderForm.addEventListener("submit", (e) => {
+    orderForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const submitBtn = orderForm.querySelector(".btn-order-submit");
+      if (submitBtn.disabled) return;
       const originalText = submitBtn.textContent;
 
       submitBtn.disabled = true;
       submitBtn.textContent = "SUBMITTING...";
       orderFeedback.textContent = "";
 
-      setTimeout(() => {
+      try {
+        const response = await fetch(orderForm.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(orderForm),
+        });
+        const result = await response.json();
+        if (!response.ok || result.ok !== true) {
+          orderFeedback.textContent = result.message || "Your order could not be sent. Please try again.";
+          return;
+        }
+        orderFeedback.textContent = result.message;
+        orderForm.reset();
+      } catch {
+        orderFeedback.textContent = "We could not confirm your request. Please contact info@ebtehajphotography.com.";
+      } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
-        orderFeedback.textContent = "Thank you. Your print order request has been registered. We will contact you shortly.";
-        orderForm.reset();
-
-        setTimeout(() => {
-          orderFeedback.textContent = "";
-        }, 7000);
-      }, 700);
+      }
     });
   }
 

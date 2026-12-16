@@ -49,7 +49,8 @@
       <!-- Print Order Content Area -->
       <main class="content-area">
         <section class="order-wrapper">
-          <form id="print-order-form" class="order-form" action="#" method="POST">
+          <form id="print-order-form" class="order-form" action="submit-print-order.php" method="POST">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
             
             <div class="order-group">
               <label for="order-photo" class="order-label">Which Photograph Would You Wish To Print</label>
@@ -59,6 +60,7 @@
                 name="photograph_name" 
                 class="order-input" 
                 placeholder="e.g. Pause I or Master Composition"
+                maxlength="160"
                 required 
               />
             </div>
@@ -72,6 +74,7 @@
                 class="order-input" 
                 list="collections-datalist"
                 placeholder="Select or type collection"
+                maxlength="160"
                 required 
               />
               <datalist id="collections-datalist">
@@ -92,6 +95,7 @@
                 name="phone_number" 
                 class="order-input" 
                 placeholder="..."
+                maxlength="40"
                 required 
               />
             </div>
@@ -108,6 +112,6 @@
     </div>
   </div>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=1.5"></script>
 </body>
 </html>
